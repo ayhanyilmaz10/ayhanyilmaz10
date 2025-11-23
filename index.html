@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayhan Yılmaz - Frontend Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        vintage: {
+                            cream: '#F5E6D3',
+                            sepia: '#8B7355',
+                            brown: '#5D4037',
+                            rust: '#A0522D',
+                            olive: '#8B7D6B',
+                            sage: '#B2AC88',
+                            mustard: '#D4A574',
+                            wine: '#722F37',
+                            forest: '#2F4F2F',
+                            charcoal: '#36454F'
+                        },
+                        amber: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
+                        }
+                    },
+                    fontFamily: {
+                        'vintage': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'parallax': 'parallax 20s infinite linear',
+                        'float': 'float 3s ease-in-out infinite',
+                        'typewriter': 'typewriter 3s steps(40) 1s 1 normal both',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'vintage-pulse': 'vintagePulse 2s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(50px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        parallax: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-100%)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        typewriter: {
+                            '0%': { width: '0' },
+                            '100%': { width: '100%' }
+                        },
+                        glow: {
+                            '0%': { textShadow: '0 0 10px #D4A574, 0 0 20px #D4A574, 0 0 30px #D4A574' },
+                            '100%': { textShadow: '0 0 20px #D4A574, 0 0 30px #D4A574, 0 0 40px #D4A574' }
+                        },
+                        vintagePulse: {
+                            '0%, 100%': { opacity: '0.8' },
+                            '50%': { opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-vintage-cream text-vintage-brown font-body overflow-x-hidden">
+    <!-- Vintage Overlay Pattern -->
+    <div class="fixed inset-0 opacity-5 pointer-events-none">
+        <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23000000" fill-opacity="0.4"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-vintage-cream/90 backdrop-blur-md z-50 border-b border-vintage-sepia/20">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-vintage font-bold text-vintage-brown animate-fade-in">
+                    A.Y.
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-vintage-sepia hover:text-vintage-rust transition-colors duration-300">Home</a>
+                    <a href="#about" class="nav-link text-vintage-sepia hover:text-vintage-rust transition-colors duration-300">About</a>
+                    <a href="#skills" class="nav-link text-vintage-sepia hover:text-vintage-rust transition-colors duration-300">Skills</a>
+                    <a href="#contact" class="nav-link text-vintage-sepia hover:text-vintage-rust transition-colors duration-300">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-vintage-brown">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+                <a href="#home" class="block py-2 text-vintage-sepia hover:text-vintage-rust transition-colors duration-300">Home</a>
+                <a href="#about" class="block py-2 text-vintage-sepia hover:text-vintage-rust transition-colors duration-300">About</a>
+                <a href="#skills" class="block py-2 text-vintage-sepia hover:text-vintage-rust transition-colors duration-300">Skills</a>
+                <a href="#contact" class="block py-2 text-vintage-sepia hover:text-vintage-rust transition-colors duration-300">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-20 left-10 w-64 h-64 bg-vintage-mustard/10 rounded-full animate-float"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-vintage-sage/10 rounded-full animate-float" style="animation-delay: 1s;"></div>
+            <div class="absolute top-1/2 left-1/4 w-48 h-48 bg-vintage-wine/5 rounded-full animate-float" style="animation-delay: 2s;"></div>
+        </div>
+
+        <!-- Parallax Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="parallax-bg absolute h-full w-full"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <!-- Vintage Badge -->
+                <div class="mb-8 animate-slide-up">
+                    <div class="inline-block px-6 py-2 bg-vintage-sepia/10 border-2 border-vintage-sepia/30 rounded-full">
+                        <span class="text-sm font-medium text-vintage-sepia tracking-wider uppercase">Frontend Developer</span>
+                    </div>
+                </div>
+
+                <!-- Main Title -->
+                <h1 class="text-5xl md:text-7xl font-vintage font-bold mb-6 text-vintage-brown animate-fade-in">
+                    Hello 👋, I'm
+                    <span class="block text-6xl md:text-8xl font-black text-vintage-wine animate-glow">Ayhan</span>
+                </h1>
+
+                <!-- Typewriter Subtitle -->
+                <div class="mb-8 h-8">
+                    <p id="typewriter" class="text-xl md:text-2xl text-vintage-sepia font-vintage overflow-hidden whitespace-nowrap">
+                        Crafting Digital Experiences with Passion
+                    </p>
+                </div>
+
+                <!-- Description -->
+                <p class="text-lg md:text-xl text-vintage-olive mb-12 max-w-2xl mx-auto animate-slide-up opacity-90 leading-relaxed">
+                    Hi, I'm Ayhan, and I'm a computer enthusiast. I have been in love with computers and gaming since the beginning of my life. 
+                    So, that love took me to programming in the end. For this reason, I have started to learn coding, and here I am.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up" style="animation-delay: 0.3s;">
+                    <a href="#contact" class="px-8 py-3 bg-vintage-wine text-white rounded-lg hover:bg-vintage-wine/80 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                        Get In Touch
+                    </a>
+                    <a href="#about" class="px-8 py-3 border-2 border-vintage-sepia text-vintage-sepia rounded-lg hover:bg-vintage-sepia hover:text-white transition-all duration-300 transform hover:scale-105">
+                        Learn More
+                    </a>
+                </div>
+
+                <!-- Scroll Indicator -->
+                <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+                    <svg class="w-6 h-6 text-vintage-sepia" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-vintage font-bold mb-8 text-vintage-brown">My Journey</h2>
+                <div class="bg-vintage-sage/10 p-8 rounded-lg border border-vintage-sepia/20">
+                    <p class="text-lg text-vintage-olive leading-relaxed mb-6">
+                        All my projects are key to improving myself in this journey. I'm passionate about creating beautiful, 
+                        functional web applications that make a difference. Every line of code is an opportunity to learn and grow.
+                    </p>
+                    <div class="flex justify-center space-x-4">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-vintage-wine">2+</div>
+                            <div class="text-sm text-vintage-sepia">Years Experience</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-vintage-wine">10+</div>
+                            <div class="text-sm text-vintage-sepia">Projects Completed</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-vintage-wine">∞</div>
+                            <div class="text-sm text-vintage-sepia">Passion</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-vintage-sepia/5">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-vintage font-bold mb-12 text-center text-vintage-brown">Skills & Technologies</h2>
+            <div class="flex flex-wrap justify-center gap-8 max-w-4xl mx-auto">
+                <div class="skill-item bg-white p-6 rounded-lg shadow-md border border-vintage-sepia/20 hover:shadow-lg transition-shadow duration-300">
+                    <div class="text-4xl mb-2">⚛️</div>
+                    <div class="text-vintage-brown font-medium">React</div>
+                </div>
+                <div class="skill-item bg-white p-6 rounded-lg shadow-md border border-vintage-sepia/20 hover:shadow-lg transition-shadow duration-300">
+                    <div class="text-4xl mb-2">📄</div>
+                    <div class="text-vintage-brown font-medium">HTML5</div>
+                </div>
+                <div class="skill-item bg-white p-6 rounded-lg shadow-md border border-vintage-sepia/20 hover:shadow-lg transition-shadow duration-300">
+                    <div class="text-4xl mb-2">🎨</div>
+                    <div class="text-vintage-brown font-medium">CSS3</div>
+                </div>
+                <div class="skill-item bg-white p-6 rounded-lg shadow-md border border-vintage-sepia/20 hover:shadow-lg transition-shadow duration-300">
+                    <div class="text-4xl mb-2">⚡</div>
+                    <div class="text-vintage-brown font-medium">JavaScript</div>
+                </div>
+                <div class="skill-item bg-white p-6 rounded-lg shadow-md border border-vintage-sepia/20 hover:shadow-lg transition-shadow duration-300">
+                    <div class="text-4xl mb-2">🔷</div>
+                    <div class="text-vintage-brown font-medium">C#</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-vintage font-bold mb-8 text-vintage-brown">Let's Connect</h2>
+                <p class="text-lg text-vintage-olive mb-12">
+                    Feel free to reach out if you'd like to collaborate or just have a chat!
+                </p>
+                <div class="flex justify-center space-x-6">
+                    <a href="https://www.linkedin.com/in/ayhan-y%C4%B1lmaz-22807b317/" target="_blank" 
+                       class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-300 transform hover:scale-105">
+                        LinkedIn
+                    </a>
+                    <a href="https://www.instagram.com/ayhannn870/" target="_blank" 
+                       class="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg hover:from-purple-700 hover:to-pink-700 transition-all duration-300 transform hover:scale-105">
+                        Instagram
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-vintage-brown text-vintage-cream py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2024 Ayhan Yılmaz. Crafted with passion and vintage vibes.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

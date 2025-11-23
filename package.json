@@ -1,0 +1,23 @@
+{
+  "name": "vintage-portfolio",
+  "version": "1.0.0",
+  "description": "A vintage-styled portfolio website for Ayhan Yılmaz",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "build": "echo 'Build complete - static files ready'",
+    "serve": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "portfolio",
+    "vintage",
+    "frontend",
+    "developer",
+    "ayhan",
+    "yilmaz"
+  ],
+  "author": "Ayhan Yılmaz",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}
