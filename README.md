@@ -1,5 +1,5 @@
 # Hello 👋, I'm Ayhan
-### Front-end Developer
+### Frontend Developer
 
 Hi, I'm Ayhan, and I'm a computer enthusiast. I have been in love with computers and gaming since the beginning of my life. So, that love took me to programming in the end. For this reason, I have started to learn coding, and here I am. All my projects are key to improving myself in this journey.
 
